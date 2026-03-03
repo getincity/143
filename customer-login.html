@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign In – GIC Broadband</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00c8b4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.login-wrap {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:1.5rem;
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 30%, rgba(0,200,180,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 70%, rgba(124,58,237,.06) 0%, transparent 70%),
+    var(--navy);
+}
+.login-card {
+  max-width:400px; width:100%;
+  background:var(--navy2); border:1px solid var(--gborder);
+  border-radius:var(--r2); padding:2.5rem;
+  animation:fadeUp .5s ease both;
+}
+.login-logo { font-family:'Space Mono',monospace; font-size:1.1rem; font-weight:700; background:linear-gradient(135deg,var(--teal),#7c3aed); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:2rem; text-align:center; }
+.login-title { font-size:1.5rem; font-weight:800; margin-bottom:.5rem; text-align:center; }
+.login-sub { font-size:.88rem; color:var(--text2); text-align:center; margin-bottom:2rem; }
+.divider { display:flex; align-items:center; gap:1rem; margin:.75rem 0; }
+.divider::before,.divider::after { content:''; flex:1; height:1px; background:var(--gborder); }
+.divider span { font-size:.75rem; color:var(--text2); }
+.email-login-form { margin-top:.5rem; }
+</style>
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">GIC Broadband</div>
+    <h2 class="login-title">My Account</h2>
+    <p class="login-sub">Sign in to manage your connection and view your plan details.</p>
+
+    <div id="loginErr" class="toast error" style="position:static;opacity:1;transform:none;margin-bottom:1rem;display:none"></div>
+
+    <button class="btn btn-google btn-lg" style="width:100%;justify-content:center;gap:.75rem" id="googleBtn">
+      <img src="https://www.google.com/favicon.ico" style="width:20px;height:20px"> Continue with Google
+    </button>
+
+    <div class="divider"><span>or</span></div>
+
+    <div class="email-login-form">
+      <div class="form-group"><label>Email</label><input class="form-control" type="email" id="emailInput" placeholder="you@example.com"></div>
+      <div class="form-group"><label>Password</label><input class="form-control" type="password" id="passInput" placeholder="••••••••"></div>
+      <button class="btn btn-primary" style="width:100%" id="emailLoginBtn">
+        <i class="fas fa-right-to-bracket"></i> Sign In
+      </button>
+      <button class="btn" style="width:100%;margin-top:.5rem;color:var(--text2)" id="emailSignupBtn">
+        New user? Create Account
+      </button>
+    </div>
+
+    <div style="text-align:center;margin-top:1.5rem;font-size:.78rem;color:var(--text2)">
+      <a href="index.html" style="color:var(--teal)">← Back to website</a>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { auth, signInWithGoogle } from "./firebase.js";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { showToast, showLoading } from "./app.js";
+
+const ADMIN_EMAIL = "admin";
+const ADMIN_PASS  = "gic@99";
+
+function showErr(msg) {
+  const el = document.getElementById("loginErr");
+  el.style.display = "block"; el.textContent = msg;
+  setTimeout(()=>el.style.display="none", 4000);
+}
+
+// ── GOOGLE ────────────────────────────────────────────────────────────────────
+document.getElementById("googleBtn").addEventListener("click", async () => {
+  try {
+    showLoading(true);
+    await signInWithGoogle();
+    window.location.href = "customer-form.html";
+  } catch(e) {
+    showLoading(false); showErr(e.message);
+  }
+});
+
+// ── EMAIL LOGIN ───────────────────────────────────────────────────────────────
+document.getElementById("emailLoginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("emailInput").value.trim();
+  const pass  = document.getElementById("passInput").value;
+  if (!email || !pass) return showErr("Please enter email and password.");
+  try {
+    showLoading(true);
+    await signInWithEmailAndPassword(auth, email, pass);
+    window.location.href = "customer-form.html";
+  } catch(e) {
+    showLoading(false);
+    const msgs = {
+      "auth/wrong-password": "Incorrect password.",
+      "auth/user-not-found": "Account not found.",
+      "auth/invalid-credential": "Invalid email or password."
+    };
+    showErr(msgs[e.code] || e.message);
+  }
+});
+
+// ── EMAIL SIGNUP ──────────────────────────────────────────────────────────────
+document.getElementById("emailSignupBtn").addEventListener("click", async () => {
+  const email = document.getElementById("emailInput").value.trim();
+  const pass  = document.getElementById("passInput").value;
+  if (!email || pass.length < 6) return showErr("Enter email and a password (min 6 chars).");
+  try {
+    showLoading(true);
+    await createUserWithEmailAndPassword(auth, email, pass);
+    window.location.href = "customer-form.html";
+  } catch(e) {
+    showLoading(false);
+    const msgs = {
+      "auth/email-already-in-use": "Account already exists. Please sign in.",
+      "auth/weak-password": "Password is too weak."
+    };
+    showErr(msgs[e.code] || e.message);
+  }
+});
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("service-worker.js");
+</script>
+</body>
+</html>

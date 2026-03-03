@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GETINCITY Broadband – High Speed Internet, Aurangabad</title>
+<meta name="description" content="Ultra-fast broadband plans starting ₹500/month in Aurangabad. Home, Corporate & Lease Line internet plans.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00c8b4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ── Page-specific extras ────────────────────────────────────────────────── */
+.coverage-map { background:var(--navy2); border:1px solid var(--gborder); border-radius:var(--r2); padding:2rem; text-align:center; color:var(--text2); }
+.feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.25rem; }
+.feature-card { background:var(--glass); border:1px solid var(--gborder); border-radius:var(--r2); padding:1.5rem; transition:all .25s; }
+.feature-card:hover { border-color:rgba(0,200,180,.3); }
+.feature-icon { width:44px; height:44px; border-radius:12px; background:rgba(0,200,180,.1); border:1px solid rgba(0,200,180,.2); display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:var(--teal); margin-bottom:1rem; }
+.faq-item { border-bottom:1px solid var(--gborder); }
+.faq-q { display:flex; justify-content:space-between; align-items:center; padding:1rem 0; cursor:pointer; font-weight:600; font-size:.95rem; }
+.faq-a { color:var(--text2); font-size:.9rem; padding-bottom:1rem; display:none; line-height:1.7; }
+.faq-item.open .faq-a { display:block; }
+.faq-item.open .faq-icon { transform:rotate(180deg); }
+.faq-icon { transition:transform .3s; color:var(--teal); }
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start; }
+.contact-info { display:flex; flex-direction:column; gap:1.25rem; }
+.contact-row { display:flex; gap:1rem; align-items:flex-start; }
+.contact-icon { width:40px; height:40px; border-radius:50%; background:rgba(0,200,180,.1); border:1px solid rgba(0,200,180,.2); display:flex; align-items:center; justify-content:center; color:var(--teal); flex-shrink:0; }
+.contact-lbl { font-size:.75rem; color:var(--text2); }
+.contact-val { font-weight:600; }
+.whatsapp-float { position:fixed; bottom:1.5rem; right:1.5rem; z-index:500; width:52px; height:52px; border-radius:50%; background:#25d366; color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.4rem; box-shadow:0 4px 20px rgba(37,211,102,.4); transition:transform .2s; }
+.whatsapp-float:hover { transform:scale(1.1); }
+@media(max-width:700px){ .contact-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">GIC Broadband</a>
+    <div class="nav-links">
+      <a href="#plans">Plans</a>
+      <a href="#features">Features</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn btn-google" id="navLoginBtn" onclick="triggerGoogleSignIn()" style="font-size:.82rem;padding:.45rem 1rem">
+        <img src="https://www.google.com/favicon.ico" alt="G"> Sign in
+      </button>
+      <div class="nav-user" id="navUserArea" style="display:none">
+        <img src="" alt="user" id="navUserImg">
+        <span class="nav-uname" id="navUserName"></span>
+        <button class="btn btn-outline" id="navLogoutBtn" style="font-size:.78rem;padding:.35rem .85rem">Logout</button>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#plans">Plans</a>
+  <a href="#features">Features</a>
+  <a href="#coverage">Coverage</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container hero-content">
+    <div class="hero-eyebrow"><i class="fas fa-signal"></i> Aurangabad's Fastest Broadband</div>
+    <h1 class="hero-title fade-up">Blazing Fast<br>Internet for <span>Every Home</span></h1>
+    <p class="hero-sub fade-up" data-delay="1">High-speed, reliable broadband from ₹500/month. No hidden fees, no throttling, 24/7 support.</p>
+    <div class="hero-cta fade-up" data-delay="2">
+      <a href="#plans" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> See Plans</a>
+      <a href="https://wa.me/917028099480" target="_blank" class="btn btn-outline btn-lg"><i class="fab fa-whatsapp"></i> Chat with Us</a>
+    </div>
+    <div class="hero-stats fade-up" data-delay="3">
+      <div><div class="hero-stat-val mono">500+</div><div class="hero-stat-lbl">Customers</div></div>
+      <div><div class="hero-stat-val mono">99.9%</div><div class="hero-stat-lbl">Uptime SLA</div></div>
+      <div><div class="hero-stat-val mono">1 Gbps</div><div class="hero-stat-lbl">Max Speed</div></div>
+      <div><div class="hero-stat-val mono">24/7</div><div class="hero-stat-lbl">Support</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="section" id="plans">
+  <div class="container">
+    <div class="section-tag">Internet Plans</div>
+    <h2 class="section-title">Choose Your Plan</h2>
+    <p class="section-sub">Select a plan, sign in with Google, and we'll get you connected.</p>
+    <div class="plans-grid" id="plansGrid"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features" style="background:var(--navy2)">
+  <div class="container">
+    <div class="section-tag">Why GIC?</div>
+    <h2 class="section-title">Everything you need</h2>
+    <p class="section-sub">Built for speed, reliability and great support.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+        <h3>Blazing Speed</h3>
+        <p style="color:var(--text2);font-size:.88rem;margin-top:.4rem">From 30 Mbps to 1 Gbps — streaming, gaming, and work without limits.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+        <h3>99.9% Uptime</h3>
+        <p style="color:var(--text2);font-size:.88rem;margin-top:.4rem">Redundant network infrastructure ensures you're always online.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+        <h3>24/7 Support</h3>
+        <p style="color:var(--text2);font-size:.88rem;margin-top:.4rem">Call, WhatsApp or email — our team responds in minutes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-building"></i></div>
+        <h3>Corporate Plans</h3>
+        <p style="color:var(--text2);font-size:.88rem;margin-top:.4rem">Dedicated bandwidth and SLA for offices and enterprises.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-wifi"></i></div>
+        <h3>Free Router</h3>
+        <p style="color:var(--text2);font-size:.88rem;margin-top:.4rem">Get a Wi-Fi router with annual plans at no extra cost.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-indian-rupee-sign"></i></div>
+        <h3>No Hidden Costs</h3>
+        <p style="color:var(--text2);font-size:.88rem;margin-top:.4rem">Simple transparent pricing. What you see is what you pay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section class="section" id="coverage">
+  <div class="container">
+    <div class="section-tag">Service Area</div>
+    <h2 class="section-title">Coverage in Aurangabad</h2>
+    <p class="section-sub">Serving Arif Colony, Cidco, Garkheda and growing neighbourhoods.</p>
+    <div class="coverage-map">
+      <i class="fas fa-map-location-dot" style="font-size:3rem;color:var(--teal);margin-bottom:1rem;display:block"></i>
+      <strong>Primary Service Area</strong><br>
+      Aurangabad, Maharashtra – 431001 to 431010<br>
+      <a href="https://wa.me/917028099480?text=Is%20GIC%20available%20in%20my%20area?" target="_blank" class="btn btn-outline" style="margin-top:1.25rem;display:inline-flex">
+        <i class="fab fa-whatsapp"></i> Check My Area
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="background:var(--navy2)">
+  <div class="container" style="max-width:720px">
+    <div class="section-tag">FAQ</div>
+    <h2 class="section-title">Common Questions</h2>
+    <p class="section-sub">Everything you need to know before connecting.</p>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">How long does installation take? <i class="fas fa-chevron-down faq-icon"></i></div><div class="faq-a">Standard home installation is completed within 24–48 hours of plan selection and payment confirmation.</div></div>
+      <div class="faq-item"><div class="faq-q">Is there a data limit? <i class="fas fa-chevron-down faq-icon"></i></div><div class="faq-a">No! All GIC Broadband plans are truly unlimited with zero FUP throttling.</div></div>
+      <div class="faq-item"><div class="faq-q">Can I upgrade my plan later? <i class="fas fa-chevron-down faq-icon"></i></div><div class="faq-a">Yes, you can upgrade any time. We pro-rate the billing for the remaining period.</div></div>
+      <div class="faq-item"><div class="faq-q">Do I need to buy a router? <i class="fas fa-chevron-down faq-icon"></i></div><div class="faq-a">A router is optional. You can use your own or request one during sign-up. Annual plan customers get a router at no extra charge.</div></div>
+      <div class="faq-item"><div class="faq-q">What happens if my internet goes down? <i class="fas fa-chevron-down faq-icon"></i></div><div class="faq-a">WhatsApp or call us at 7028099480 and a technician will be dispatched within 4 hours during business hours.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">Ready to connect or need help? We're here.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-row"><div class="contact-icon"><i class="fas fa-location-dot"></i></div><div><div class="contact-lbl">Address</div><div class="contact-val">Arif Colony, Aurangabad, Maharashtra</div></div></div>
+        <div class="contact-row"><div class="contact-icon"><i class="fab fa-whatsapp"></i></div><div><div class="contact-lbl">WhatsApp</div><div class="contact-val"><a href="https://wa.me/917028099480" target="_blank">+91 70280 99480</a></div></div></div>
+        <div class="contact-row"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><div class="contact-lbl">Email</div><div class="contact-val"><a href="mailto:support@getincity.com">support@getincity.com</a></div></div></div>
+        <div class="contact-row"><div class="contact-icon"><i class="fas fa-clock"></i></div><div><div class="contact-lbl">Support Hours</div><div class="contact-val">Mon–Sat, 9 AM – 9 PM</div></div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:1rem">Quick Message</h3>
+        <form id="contactForm">
+          <div class="form-group"><label>Name</label><input class="form-control" id="cName" placeholder="Your name" required></div>
+          <div class="form-group"><label>Phone</label><input class="form-control" id="cPhone" placeholder="+91 XXXXX XXXXX" required></div>
+          <div class="form-group"><label>Message</label><textarea class="form-control" id="cMsg" rows="3" placeholder="How can we help?"></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%"><i class="fas fa-paper-plane"></i> Send via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">GIC Broadband</div>
+        <div class="footer-desc">High-speed broadband for homes and businesses across Aurangabad, Maharashtra.</div>
+      </div>
+      <div>
+        <div class="footer-heading">Plans</div>
+        <ul>
+          <li><a href="#plans">Home Plans</a></li>
+          <li><a href="#plans">Corporate Plans</a></li>
+          <li><a href="#plans">Lease Line</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Support</div>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://wa.me/917028099480" target="_blank">WhatsApp Us</a></li>
+          <li><a href="mailto:support@getincity.com">Email Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Company</div>
+        <ul>
+          <li><a href="customer-login.html">My Account</a></li>
+          <li><a href="admin.html">Admin Panel</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 GETINCITY Broadband. All rights reserved.</div>
+      <div style="font-size:.78rem;color:var(--text2)">Aurangabad, Maharashtra</div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="whatsapp-float" href="https://wa.me/917028099480" target="_blank" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- PLAN SELECT MODAL (Google Login gate) -->
+<div class="modal-bg" id="loginModal">
+  <div class="modal">
+    <h3 class="modal-title"><i class="fas fa-check-circle" style="color:var(--teal)"></i> Plan Selected!</h3>
+    <div id="modalPlanSummary" style="background:var(--glass);border:1px solid var(--gborder);border-radius:var(--r);padding:1rem;margin-bottom:1.5rem;font-size:.9rem"></div>
+    <p style="color:var(--text2);font-size:.9rem;margin-bottom:1.25rem">Sign in with Google to complete your registration. It only takes 30 seconds.</p>
+    <button class="btn btn-google btn-lg" style="width:100%;justify-content:center;gap:.75rem" onclick="triggerGoogleSignIn()">
+      <img src="https://www.google.com/favicon.ico" style="width:20px;height:20px"> Continue with Google
+    </button>
+    <button class="btn" style="width:100%;margin-top:.75rem;color:var(--text2)" onclick="closeModal('loginModal')">Maybe later</button>
+  </div>
+</div>
+
+<script type="module">
+import { watchAuth, logout, signInWithGoogle } from "./firebase.js";
+import { renderPlanCards, selectPlan, getStoredPlan, showToast, initMobileMenu, initNavAuth } from "./app.js";
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+initMobileMenu();
+initNavAuth();
+
+// Render plan cards; on select → show login modal or redirect
+renderPlanCards("plansGrid", (plan, duration) => {
+  watchAuth(user => {
+    if (user) {
+      window.location.href = "customer-form.html";
+    } else {
+      const modal = document.getElementById("loginModal");
+      const summary = document.getElementById("modalPlanSummary");
+      summary.innerHTML = `<strong>${plan.speed}</strong> – ${plan.type} Plan<br><span style="color:var(--teal)">${duration}: ${plan.prices[duration]}</span>`;
+      modal.classList.add("show");
+    }
+  }, { once: true });  // only trigger once
+});
+
+// ── GOOGLE SIGN-IN ────────────────────────────────────────────────────────────
+window.triggerGoogleSignIn = async () => {
+  try {
+    await signInWithGoogle();
+    closeModal("loginModal");
+    window.location.href = "customer-form.html";
+  } catch (e) {
+    showToast("Sign-in failed: " + e.message, "error");
+  }
+};
+
+// ── MODALS ────────────────────────────────────────────────────────────────────
+window.closeModal = id => document.getElementById(id)?.classList.remove("show");
+
+// ── CONTACT FORM ──────────────────────────────────────────────────────────────
+document.getElementById("contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name  = document.getElementById("cName").value;
+  const phone = document.getElementById("cPhone").value;
+  const msg   = document.getElementById("cMsg").value || "General inquiry";
+  const text  = encodeURIComponent(`Hi GIC Broadband!\n\nName: ${name}\nPhone: ${phone}\nMessage: ${msg}`);
+  window.open(`https://wa.me/917028099480?text=${text}`, "_blank");
+});
+
+// ── FAQ ACCORDION ─────────────────────────────────────────────────────────────
+document.querySelectorAll(".faq-q").forEach(q => {
+  q.addEventListener("click", () => {
+    const item = q.parentElement;
+    item.classList.toggle("open");
+  });
+});
+
+// ── AUTH STATE (in case already logged in) ────────────────────────────────────
+watchAuth(user => {
+  const btn = document.getElementById("navLoginBtn");
+  const area = document.getElementById("navUserArea");
+  if (!btn) return;
+  if (user) {
+    btn.style.display = "none";
+    if (area) {
+      area.style.display = "flex";
+      const img = area.querySelector("#navUserImg");
+      const nm  = area.querySelector("#navUserName");
+      if (img) img.src = user.photoURL || "";
+      if (nm)  nm.textContent = user.displayName?.split(" ")[0] || "User";
+    }
+    const logoutBtn = document.getElementById("navLogoutBtn");
+    if (logoutBtn) logoutBtn.onclick = () => logout().then(() => location.reload());
+  } else {
+    btn.style.display = "";
+    if (area) area.style.display = "none";
+  }
+});
+
+// ── SERVICE WORKER ────────────────────────────────────────────────────────────
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("service-worker.js");
+</script>
+</body>
+</html>
